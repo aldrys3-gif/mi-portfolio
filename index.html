@@ -36,8 +36,8 @@
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.css?v=20261209k">
-    <link rel="stylesheet" href="css/rack.css?v=20261209k">
+    <link rel="stylesheet" href="css/style.css?v=20261209l">
+    <link rel="stylesheet" href="css/rack.css?v=20261209l">
     <script>
         try { if (localStorage.getItem('view') === 'rack') document.documentElement.classList.add('rack'); } catch (e) {}
     </script>
@@ -604,6 +604,7 @@
             <span class="lang-en">Contact</span>
         </h3><span class="model" aria-hidden="true">UPS-3000 · POWER</span><span class="deco" aria-hidden="true"><span class="leds"><b class="g"></b><b class="a"></b></span><span class="btns"><i></i><i></i><i></i></span></span></div>
 
+        <div class="ups-row">
         <div class="lcd-screen">
         <div class="lang-es-block">
             <p>📧 Email: <a href="mailto:aleonardogarciar@gmail.com">aleonardogarciar@gmail.com</a></p>
@@ -616,6 +617,14 @@
             <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank" rel="noopener noreferrer">linkedin.com/in/leonardogarciareaño</a></p>
             <p>📍 Location: Dublin, Ireland</p>
         </div>
+        </div>
+            <div class="ups-panel" aria-hidden="true">
+                <div class="ups-top"><span class="ups-mode"><i></i>ONLINE</span><span>UPS-3000</span></div>
+                <div class="ups-io"><span>IN <b id="ups-in">230</b>V</span><span>OUT <b id="ups-out">230</b>V</span><span><b>50.0</b>Hz</span></div>
+                <div class="ups-bar"><label>LOAD</label><div class="bar"><i id="ups-load-bar" style="width:42%"></i></div><b id="ups-load">42%</b></div>
+                <div class="ups-bar batt"><label>BATT</label><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+                <div class="ups-foot"><span>RUNTIME <b id="ups-rt">38</b> min</span><span id="ups-w">1260 W</span></div>
+            </div>
         </div>
     </section>
 
@@ -723,6 +732,27 @@
                     if (!reduce) { step(); draw(); }
                     if (++tick % 25 === 0 && !hover && !reduce) show((page + 1) % pages.length);
                 }, 250);
+            })();
+
+            // Pantalla del SAI (solo vista rack): carga, tensión y autonomía simuladas
+            (function () {
+                const bar = document.getElementById('ups-load-bar');
+                if (!bar) return;
+                const loadEl = document.getElementById('ups-load'), rtEl = document.getElementById('ups-rt'),
+                      wEl = document.getElementById('ups-w'), inEl = document.getElementById('ups-in'),
+                      outEl = document.getElementById('ups-out');
+                let load = 42;
+                setInterval(() => {
+                    if (!document.documentElement.classList.contains('rack') || document.hidden) return;
+                    load = Math.max(34, Math.min(52, load + (Math.random() - 0.5) * 4));
+                    const l = Math.round(load);
+                    bar.style.width = l + '%';
+                    loadEl.textContent = l + '%';
+                    wEl.textContent = Math.round(3000 * l / 100) + ' W';
+                    rtEl.textContent = Math.round(1600 / l);
+                    inEl.textContent = 228 + Math.round(Math.random() * 4);
+                    outEl.textContent = 230;
+                }, 1000);
             })();
 
             // Default: English. Remember the visitor's choice if they switch.
