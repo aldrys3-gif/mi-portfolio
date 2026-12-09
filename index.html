@@ -37,6 +37,10 @@
     </script>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/rack.css">
+    <script>
+        try { if (localStorage.getItem('view') === 'rack') document.documentElement.classList.add('rack'); } catch (e) {}
+    </script>
 </head>
 
 <body data-lang="en">
@@ -89,17 +93,29 @@
                 </li>
             </ul>
 
+            <div class="nav-tools">
+            <button type="button" class="view-toggle" role="switch" aria-checked="false" aria-label="Rack view">
+                <span class="sw-label sw-web">WEB</span>
+                <span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span>
+                <span class="sw-label sw-rack">RACK</span>
+            </button>
             <div class="lang-switch">
                 <button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Ver en español">ES</button>
                 <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="View in English">EN</button>
             </div>
+            </div>
         </div>
     </nav>
 
+    <main class="cabinet">
+        <div class="cable-bundle" aria-hidden="true"><i></i><i></i><i></i></div>
     <!-- HEADER -->
-    <header>
+    <header class="unit d-main">
+        <span class="cable c-yellow" aria-hidden="true"></span>
+        <div class="unit-head"><span class="u-num" aria-hidden="true">U1</span><span class="brand-plate" aria-hidden="true">LGR</span><span class="model" aria-hidden="true">NODE-01 · MAIN CONTROLLER</span><span class="deco" aria-hidden="true"><span class="ports"><i></i><i></i><i></i><i></i></span><span class="ports sfp"><i></i><i></i></span></span></div>
         <div class="hero-content">
             <div class="hero-text">
+                <span class="status"><span class="led"></span><span class="lang-es">ONLINE · Disponible</span><span class="lang-en">ONLINE · Open to work</span></span>
                 <h1>Leonardo Garcia R.</h1>
                 <h2>
                     <span class="lang-es">Administrador de Sistemas Senior</span>
@@ -126,11 +142,14 @@
     </header>
 
     <!-- ABOUT -->
-    <section id="about" class="fade">
-        <h3>
+    <section id="about" class="fade unit d-patch">
+        <span class="cable c-yellow" aria-hidden="true"></span>
+        <span class="callout" aria-hidden="true"><b>ⓘ</b> <span class="lang-es">Sobre mí</span>
+            <span class="lang-en">About Me</span></span>
+        <div class="unit-head"><span class="u-num" aria-hidden="true">U2</span><h3>
             <span class="lang-es">Sobre mí</span>
             <span class="lang-en">About Me</span>
-        </h3>
+        </h3><span class="model" aria-hidden="true">PP-24 · PATCH PANEL</span><span class="deco" aria-hidden="true"><span class="ports patch"><i class="c"><em>1</em></i><i class="c"><em>2</em></i><i class=""><em>3</em></i><i class="c"><em>4</em></i><i class="c"><em>5</em></i><i class=""><em>6</em></i><i class="c"><em>7</em></i><i class="c"><em>8</em></i><i class=""><em>9</em></i><i class="c"><em>10</em></i><i class="c"><em>11</em></i><i class=""><em>12</em></i><i class="c"><em>13</em></i><i class="c"><em>14</em></i><i class=""><em>15</em></i><i class="c"><em>16</em></i></span></span></div>
 
         <div class="lang-es-block">
             <p>Con 17 años de trayectoria en IT y más de 6 como Administrador de Sistemas, me especializo en <strong>infraestructuras híbridas empresariales</strong> donde la continuidad del negocio es la prioridad.</p>
@@ -153,11 +172,14 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="experience" class="fade">
-        <h3>
+    <section id="experience" class="fade unit d-firewall">
+        <span class="cable c-blue" aria-hidden="true"></span>
+        <span class="callout" aria-hidden="true"><b>⚡</b> <span class="lang-es">Experiencia profesional</span>
+            <span class="lang-en">Professional Experience</span></span>
+        <div class="unit-head"><span class="u-num" aria-hidden="true">U3</span><h3>
             <span class="lang-es">Experiencia profesional</span>
             <span class="lang-en">Professional Experience</span>
-        </h3>
+        </h3><span class="model" aria-hidden="true">NGFW-7000 · FIREWALL</span><span class="deco" aria-hidden="true"><span class="leds"><b class="g"></b><b class="g"></b><b class="a"></b></span><span class="ports"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div>
 
         <div class="lang-es-block">
             <div class="card">
@@ -267,11 +289,14 @@
     </section>
 
     <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="fade">
-        <h3>
+    <section id="achievements" class="fade unit d-lb">
+        <span class="cable c-blue" aria-hidden="true"></span>
+        <span class="callout" aria-hidden="true"><b>★</b> <span class="lang-es">Logros destacados</span>
+            <span class="lang-en">Key Achievements</span></span>
+        <div class="unit-head"><span class="u-num" aria-hidden="true">U4</span><h3>
             <span class="lang-es">Logros destacados</span>
             <span class="lang-en">Key Achievements</span>
-        </h3>
+        </h3><span class="model" aria-hidden="true">LB-2 · LOAD BALANCER</span><span class="deco" aria-hidden="true"><span class="leds"><b class="g"></b><b class="g"></b></span><span class="ports"><i></i><i></i><i></i><i></i></span></span></div>
 
         <div class="card-list achievements lang-es-block">
             <div class="card small">
@@ -313,11 +338,14 @@
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="fade">
-        <h3>
+    <section id="projects" class="fade unit d-server">
+        <span class="cable c-yellow" aria-hidden="true"></span>
+        <span class="callout" aria-hidden="true"><b>▤</b> <span class="lang-es">Proyectos clave</span>
+            <span class="lang-en">Key Projects</span></span>
+        <div class="unit-head"><span class="u-num" aria-hidden="true">U5</span><h3>
             <span class="lang-es">Proyectos clave</span>
             <span class="lang-en">Key Projects</span>
-        </h3>
+        </h3><span class="model" aria-hidden="true">SRV-2U · COMPUTE NODE</span><span class="deco" aria-hidden="true"><span class="power"></span><span class="leds"><b class="g"></b><b class="b"></b><b class="g"></b></span></span></div>
 
         <div class="lang-es-block">
             <div class="card">
@@ -357,8 +385,10 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="fade">
-        <h3>Skills</h3>
+    <section id="skills" class="fade unit d-jbod">
+        <span class="cable c-blue" aria-hidden="true"></span>
+        <span class="callout" aria-hidden="true"><b>⚙</b> Skills</span>
+        <div class="unit-head"><span class="u-num" aria-hidden="true">U6</span><h3>Skills</h3><span class="model" aria-hidden="true">JBOD-8 · DISK ENCLOSURE</span><span class="deco" aria-hidden="true"><span class="leds"><b class="g"></b><b class="g"></b><b class="b"></b></span><span class="badge">8 BAYS · ONLINE</span></span></div>
 
         <div class="skills-grid lang-es-block">
             <div class="skill-column">
@@ -514,11 +544,14 @@
     </section>
 
     <!-- EDUCATION -->
-    <section id="education" class="fade">
-        <h3>
+    <section id="education" class="fade unit d-tape">
+        <span class="cable c-yellow" aria-hidden="true"></span>
+        <span class="callout" aria-hidden="true"><b>🎓</b> <span class="lang-es">Formación</span>
+            <span class="lang-en">Education & Courses</span></span>
+        <div class="unit-head"><span class="u-num" aria-hidden="true">U7</span><h3>
             <span class="lang-es">Formación</span>
             <span class="lang-en">Education & Courses</span>
-        </h3>
+        </h3><span class="model" aria-hidden="true">LTO-9 · TAPE LIBRARY</span><span class="deco" aria-hidden="true"><span class="leds"><b class="g"></b><b class="a"></b></span><span class="slot"></span></span></div>
 
         <div class="lang-es-block">
             <div class="card">
@@ -552,12 +585,16 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="fade">
-        <h3>
+    <section id="contact" class="fade unit d-ups">
+        <span class="cable c-red" aria-hidden="true"></span>
+        <span class="callout" aria-hidden="true"><b>✆</b> <span class="lang-es">Contacto</span>
+            <span class="lang-en">Contact</span></span>
+        <div class="unit-head"><span class="u-num" aria-hidden="true">U8</span><h3>
             <span class="lang-es">Contacto</span>
             <span class="lang-en">Contact</span>
-        </h3>
+        </h3><span class="model" aria-hidden="true">UPS-3000 · POWER</span><span class="deco" aria-hidden="true"><span class="leds"><b class="g"></b><b class="a"></b></span><span class="btns"><i></i><i></i><i></i></span></span></div>
 
+        <div class="lcd-screen">
         <div class="lang-es-block">
             <p>📧 Email: <a href="mailto:aleonardogarciar@gmail.com">aleonardogarciar@gmail.com</a></p>
             <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank" rel="noopener noreferrer">linkedin.com/in/leonardogarciareaño</a></p>
@@ -569,12 +606,16 @@
             <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank" rel="noopener noreferrer">linkedin.com/in/leonardogarciareaño</a></p>
             <p>📍 Location: Dublin, Ireland</p>
         </div>
+        </div>
     </section>
 
     <!-- FOOTER -->
     <footer>
-        <p>© 2026 Leonardo Garcia R. — Senior Systems Administrator</p>
+        <div class="unit d-pdu" aria-hidden="true"><div class="unit-head"><span class="u-num">U9</span><span class="model">PDU-10 · POWER DISTRIBUTION</span><span class="deco"><span class="outlets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="breaker"></span></span></div></div>
+        <div class="unit d-fans" aria-hidden="true"><div class="unit-head"><span class="u-num">U10</span><span class="model">FAN TRAY</span><span class="deco"><span class="fans"><i></i><i></i><i></i><i></i></span></span></div></div>
+        <p class="copy">© 2026 Leonardo Garcia R. — Senior Systems Administrator</p>
     </footer>
+    </main>
 
     <!-- BACK TO TOP -->
     <a href="#" id="backToTop" aria-label="Back to top">↑</a>
@@ -593,6 +634,19 @@
                     b.setAttribute('aria-pressed', active);
                 });
             }
+
+            // Vista rack / normal (se recuerda la elección)
+            const viewBtn = document.querySelector('.view-toggle');
+            function setView(rack) {
+                document.documentElement.classList.toggle('rack', rack);
+                viewBtn.setAttribute('aria-checked', rack);
+            }
+            setView(document.documentElement.classList.contains('rack'));
+            viewBtn.addEventListener('click', () => {
+                const rack = !document.documentElement.classList.contains('rack');
+                setView(rack);
+                try { localStorage.setItem('view', rack ? 'rack' : 'web'); } catch (e) {}
+            });
 
             // Default: English. Remember the visitor's choice if they switch.
             let savedLang = null;
