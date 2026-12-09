@@ -481,8 +481,6 @@ html:not(.rack) .deco,
 html:not(.rack) .brand-plate,
 html:not(.rack) .status,
 html:not(.rack) .callout,
-html:not(.rack) .cable,
-html:not(.rack) .cable-bundle,
 html:not(.rack) footer .unit {
     display: none;
 }
