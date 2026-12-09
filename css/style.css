@@ -570,4 +570,9 @@ html.rack .sw-knob::after { content: "I"; color: #fff; text-shadow: 0 0 4px #fff
     .sw-knob { transition: none; }
 }
 
-html:not(.rack) .screen { display: contents; }
+html:not(.rack) .screen,
+html:not(.rack) .lcm,
+html:not(.rack) .lcm-page.p-photo { display: contents; }
+html:not(.rack) .p-tput,
+html:not(.rack) .p-sys,
+html:not(.rack) .lcm-dots { display: none; }
