@@ -516,48 +516,50 @@ html:not(.rack) .unit-head { display: contents; }
 html:not(.rack) .sw-web { color: #4aa8ff; }
 html.rack .sw-rack { color: #4ade80; text-shadow: 0 0 6px rgba(74,222,128,0.6); }
 
-/* placa del interruptor con tornillos + palanca basculante */
+/* interruptor basculante tipo regleta/PC: carcasa negra + tecla que cambia de lado */
 .sw-track {
     position: relative;
-    width: 46px; height: 26px;
-    border-radius: 5px;
-    background:
-        radial-gradient(circle at 5px 50%, #9aa1ad 0 1.3px, #3a3f48 1.8px, transparent 2.3px),
-        radial-gradient(circle at calc(100% - 5px) 50%, #9aa1ad 0 1.3px, #3a3f48 1.8px, transparent 2.3px),
-        linear-gradient(180deg, #2c3038, #15171b);
-    border: 1px solid #000;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 1px 3px rgba(0,0,0,0.6);
+    width: 54px; height: 30px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #1b1d22, #0a0b0d);
+    border: 2px solid #3a3f48;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08);
 }
-.sw-track::before {             /* hueco de la palanca */
-    content: "";
+.sw-knob {
     position: absolute;
-    left: 10px; right: 10px; top: 4px; bottom: 4px;
+    top: 2px; left: 2px;
+    width: 26px; height: 22px;
     border-radius: 3px;
-    background: #050608;
-    box-shadow: inset 0 0 4px #000;
+    background: linear-gradient(180deg, #5b616d, #2f333b 55%, #24272e);
+    border: 1px solid #000;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 2px 3px rgba(0,0,0,0.8);
+    transition: left 0.16s ease, background 0.16s, box-shadow 0.16s;
 }
-.sw-knob {                      /* palanca: apagada = gris (O), encendida = roja iluminada (I) */
-    position: absolute;
-    top: 5px; left: 11px;
-    width: 12px; height: 16px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, #4b5060, #6b717d 50%, #3a3f48);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.8);
-    transition: left 0.18s ease, background 0.18s, box-shadow 0.18s;
-}
-.sw-knob::after {
+.sw-knob::after {                 /* símbolo O / I grabado en la tecla */
     content: "O";
     position: absolute; inset: 0;
     display: grid; place-items: center;
-    font: 700 8px ui-monospace, monospace;
-    color: #d1d5db;
+    font: 800 12px/1 ui-monospace, monospace;
+    color: #c9ced6;
 }
+.sw-track::after {                /* símbolo de la posición libre */
+    content: "I";
+    position: absolute;
+    right: 9px; top: 50%;
+    transform: translateY(-50%);
+    font: 800 11px/1 ui-monospace, monospace;
+    color: #4b5060;
+}
+html.rack .sw-track::after { content: "O"; right: auto; left: 8px; }
 html.rack .sw-knob {
-    left: 23px;
-    background: linear-gradient(90deg, #b91c1c, #ef4444 50%, #991b1b);
-    box-shadow: 0 0 8px rgba(239,68,68,0.8), 0 1px 2px rgba(0,0,0,0.8);
+    left: 24px;
+    background: linear-gradient(180deg, #ff6b6b, #dc2626 55%, #991b1b);
+    border-color: #450a0a;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 0 12px rgba(239,68,68,0.9), 0 2px 3px rgba(0,0,0,0.8);
 }
-html.rack .sw-knob::after { content: "I"; color: #fff; }
+html.rack .sw-knob::after { content: "I"; color: #fff; text-shadow: 0 0 4px #fff; }
+.view-toggle:hover .sw-track { border-color: #6b7280; }
+.view-toggle:active .sw-knob { transform: scale(0.94); }
 
 .lang-switch button:first-child { margin-left: 0; }
 @media (max-width: 700px) {
