@@ -145,8 +145,8 @@
                         <div class="lcm-body">
                             <div class="tp-status"><span>Internet</span><strong>Excellent</strong></div>
                             <div class="tp-rates">
-                                <div><b class="up">▲</b><span id="tp-up">0.58</span><small>Gbps</small></div>
-                                <div><b class="down">▼</b><span id="tp-down">0.91</span><small>Gbps</small></div>
+                                <div><b class="up">▲</b><span id="tp-up">29.8</span><small>Gbps</small></div>
+                                <div><b class="down">▼</b><span id="tp-down">90.7</span><small>Gbps</small></div>
                             </div>
                         </div>
                         <div class="tp-chart">
@@ -684,19 +684,18 @@
                 ctx.scale(dpr, dpr);
                 const N = 40;
                 const up = [], down = [];
-                let u = 55, d = 85;
-                for (let i = 0; i < N; i++) {
-                    u = Math.max(30, Math.min(75, u + (Math.random() - 0.5) * 14));
-                    d = Math.max(60, Math.min(98, d + (Math.random() - 0.5) * 12));
-                    up.push(u); down.push(d);
-                }
+                let u = 30, d = 90;
+                const walk = () => {
+                    u = Math.max(22, Math.min(42, u + (Math.random() - 0.5) * 6));
+                    d = Math.max(82, Math.min(97, d + (Math.random() - 0.5) * 5));
+                };
+                for (let i = 0; i < N; i++) { walk(); up.push(u); down.push(d); }
                 const upEl = document.getElementById('tp-up'), downEl = document.getElementById('tp-down');
                 function step() {
-                    u = Math.max(30, Math.min(75, u + (Math.random() - 0.5) * 14));
-                    d = Math.max(60, Math.min(98, d + (Math.random() - 0.5) * 12));
+                    walk();
                     up.push(u); up.shift(); down.push(d); down.shift();
-                    upEl.textContent = (u / 100).toFixed(2);
-                    downEl.textContent = (d / 100).toFixed(2);
+                    upEl.textContent = u.toFixed(1);
+                    downEl.textContent = d.toFixed(1);
                 }
                 function line(data, color) {
                     ctx.beginPath();
