@@ -635,5 +635,13 @@ html.rack .p-sys .sys-list li {
     line-height: 1.25;
 }
 html.rack .p-sys .sys-list strong { font-size: 11px; }
+html.rack .lcd-screen {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 16px;
+}
+html.rack .lcd-screen p { margin: 4px 0; }
+html.rack .lcd-screen a { padding: 4px 0; }
+html.rack .lcd-screen p { margin: 2px 0; }
 
 
