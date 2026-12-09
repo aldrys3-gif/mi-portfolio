@@ -481,6 +481,7 @@ html:not(.rack) .deco,
 html:not(.rack) .brand-plate,
 html:not(.rack) .status,
 html:not(.rack) .callout,
+html:not(.rack) .screen-bar,
 html:not(.rack) footer .unit {
     display: none;
 }
@@ -568,3 +569,5 @@ html.rack .sw-knob::after { content: "I"; color: #fff; text-shadow: 0 0 4px #fff
 @media (prefers-reduced-motion: reduce) {
     .sw-knob { transition: none; }
 }
+
+html:not(.rack) .screen { display: contents; }

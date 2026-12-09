@@ -446,5 +446,71 @@ html.rack body::before {
 
 
 }
+html.rack .screen {
+    position: relative;
+    flex-shrink: 0;
+    padding: 14px 14px 34px;
+    border-radius: 16px;
+    background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px),
+        linear-gradient(150deg, #f1f3f5 0%, #c3c8cf 38%, #e4e7eb 62%, #aab0b8 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.9),
+        inset 0 -2px 3px rgba(0,0,0,0.25),
+        0 0 0 1px #6b717a,
+        0 10px 26px rgba(0,0,0,0.65);
+}
+html.rack .screen .hero-photo {
+    display: block;
+    width: 250px; height: 250px;
+    border: 9px solid #060607;              
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #222;
+    filter: saturate(1.05) contrast(1.03);
+}
+html.rack .screen::after {                            
+    content: "";
+    position: absolute;
+    left: 14px; right: 14px; top: 14px;
+    height: 268px;
+    border-radius: 10px;
+    background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 32%, transparent 33%);
+    pointer-events: none;
+}
+html.rack .screen-bar {
+    position: absolute;
+    left: 18px; right: 18px; bottom: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 10px ui-monospace, Consolas, monospace;
+    letter-spacing: 1.5px;
+    color: #4b5563;
+}
+html.rack .screen-bar b {                             
+    width: 22px; height: 4px;
+    border-radius: 2px;
+    background: #7dd3fc;
+    box-shadow: 0 0 6px #38bdf8, 0 0 12px rgba(56,189,248,0.7);
+    animation: rack-blink 3s ease-in-out infinite;
+}
+html.rack .screen-bar em {
+    margin-left: auto;
+    font-style: normal;
+    letter-spacing: 3px;
+    color: #9ca3af;
+}
+@media (max-width: 600px) {
+html.rack .screen { padding: 10px 10px 28px; border-radius: 12px; }
+html.rack .screen .hero-photo { width: 210px; height: 210px; border-width: 7px; }
+html.rack .screen::after { left: 10px; right: 10px; top: 10px; height: 224px; }
+html.rack .screen-bar { left: 14px; right: 14px; bottom: 7px; font-size: 9px; }
+
+
+}
+@media (prefers-reduced-motion: reduce) {
+html.rack .screen-bar b { animation: none; }
+ 
+}
 
 

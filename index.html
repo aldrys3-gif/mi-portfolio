@@ -36,8 +36,8 @@
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.css?v=20261209c">
-    <link rel="stylesheet" href="css/rack.css?v=20261209c">
+    <link rel="stylesheet" href="css/style.css?v=20261209d">
+    <link rel="stylesheet" href="css/rack.css?v=20261209d">
     <script>
         try { if (localStorage.getItem('view') === 'rack') document.documentElement.classList.add('rack'); } catch (e) {}
     </script>
@@ -132,10 +132,13 @@
                     </a>
                 </div>
             </div>
-            <picture>
-                <source srcset="img/hero-photo.webp" type="image/webp">
-                <img src="img/hero-photo.jpg" alt="Leonardo Garcia R." class="hero-photo" width="520" height="520" fetchpriority="high">
-            </picture>
+            <div class="screen">
+                <picture>
+                    <source srcset="img/hero-photo.webp" type="image/webp">
+                    <img src="img/hero-photo.jpg" alt="Leonardo Garcia R." class="hero-photo" width="520" height="520" fetchpriority="high">
+                </picture>
+                <span class="screen-bar" aria-hidden="true"><b></b>LGR-NODE-01<em>● ● ●</em></span>
+            </div>
         </div>
     </header>
 
