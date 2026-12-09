@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body data-lang="es">
+<body data-lang="en">
 
     <!-- NAVBAR -->
     <nav class="navbar">
@@ -556,6 +556,7 @@
                 btn.addEventListener('click', () => {
                     const lang = btn.dataset.lang;
                     document.body.setAttribute('data-lang', lang);
+                    document.documentElement.lang = lang;
                     langButtons.forEach(b => b.classList.toggle('active', b === btn));
                 });
             });
@@ -568,7 +569,7 @@
                 }
             });
 
-            const defaultBtn = document.querySelector('.lang-switch button[data-lang="es"]');
+            const defaultBtn = document.querySelector('.lang-switch button[data-lang="en"]');
             if (defaultBtn) defaultBtn.classList.add('active');
         });
     </script>
