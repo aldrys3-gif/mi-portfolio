@@ -10,51 +10,37 @@ body {
     background-color: #0b1120;
     color: #e6e6e6;
     line-height: 1.6;
-    padding-top: 60px;
 }
 
-/* Idiomas */
-.lang-es,
-.lang-en {
-    display: none;
-}
-.lang-es-block,
-.lang-en-block {
-    display: none;
-}
-
-/* Mostrar según data-lang */
-body[data-lang="es"] .lang-es,
-body[data-lang="es"] .lang-es-block {
-    display: inline;
-}
-body[data-lang="es"] .lang-es-block {
-    display: block;
-}
+/* Idiomas: solo se muestra el idioma activo en body[data-lang] */
+.lang-es, .lang-en,
+.lang-es-block, .lang-en-block,
+body[data-lang="en"] .lang-es,
+body[data-lang="en"] .lang-es-block,
 body[data-lang="es"] .lang-en,
 body[data-lang="es"] .lang-en-block {
     display: none;
 }
-
-body[data-lang="en"] .lang-en,
-body[data-lang="en"] .lang-en-block {
+body[data-lang="es"] .lang-es,
+body[data-lang="en"] .lang-en {
     display: inline;
 }
+body[data-lang="es"] .lang-es-block,
 body[data-lang="en"] .lang-en-block {
     display: block;
 }
-body[data-lang="en"] .lang-es,
-body[data-lang="en"] .lang-es-block {
-    display: none;
+/* Los bloques que son grid conservan su layout */
+body[data-lang="es"] .card-list.lang-es-block,
+body[data-lang="en"] .card-list.lang-en-block,
+body[data-lang="es"] .skills-grid.lang-es-block,
+body[data-lang="en"] .skills-grid.lang-en-block {
+    display: grid;
 }
-
-/* Bloques - no override aquí, se controla solo con body[data-lang] */
 
 /* NAVBAR */
 .navbar {
-    position: fixed;
+    position: sticky;
     top: 0;
-    width: 100%;
     background: #080e1c;
     border-bottom: 1px solid #1a2540;
     z-index: 1000;
@@ -67,6 +53,7 @@ body[data-lang="en"] .lang-es-block {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 20px;
     padding: 0 15px;
 }
@@ -104,6 +91,19 @@ body[data-lang="en"] .lang-es-block {
     margin-left: 6px;
     font-size: 13px;
     color: #e6e6e6;
+}
+
+.lang-switch {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.lang-switch button:focus-visible,
+.navbar a:focus-visible,
+.cv-button a:focus-visible,
+#backToTop:focus-visible {
+    outline: 2px solid #4aa8ff;
+    outline-offset: 2px;
 }
 
 .lang-switch button.active {
@@ -157,12 +157,6 @@ header {
     color: #4aa8ff;
 }
 
-.hero-sub {
-    color: #6c8eaa !important;
-    font-size: 13px;
-    margin-top: 6px !important;
-}
-
 .card h4 {
     margin-top: 0;
     margin-bottom: 12px;
@@ -175,22 +169,6 @@ header {
     color: #d3d7df;
 }
 
-/* TECH BANNER IMAGE */
-.tech-banner-wrap {
-    margin-top: 24px;
-    border-top: 1px solid #22272e;
-    padding-top: 20px;
-}
-
-.tech-banner {
-    width: 100%;
-    max-width: 960px;
-    height: auto;
-    border-radius: 10px;
-    display: block;
-    margin: 0 auto;
-}
-
 /* SECTIONS */
 section {
     max-width: 900px;
@@ -200,6 +178,7 @@ section {
     border-radius: 12px;
     border: 1px solid #1a2e4a;
     box-shadow: 0 0 20px rgba(0,0,0,0.35);
+    scroll-margin-top: 70px;
 }
 
 h3 {
@@ -289,6 +268,9 @@ h3 {
 /* CV BUTTON */
 .cv-button {
     margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .cv-button a {
@@ -352,8 +334,31 @@ body.scrolled #backToTop {
 /* RESPONSIVE */
 @media (max-width: 700px) {
     .nav-inner {
-        flex-direction: column;
-        align-items: center;
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 0 10px;
+    }
+    /* Menú desplazable en horizontal en vez de desbordar la pantalla */
+    .navbar ul {
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        min-width: 0;
+    }
+    .navbar ul::-webkit-scrollbar {
+        display: none;
+    }
+    .navbar li {
+        margin: 0 8px;
+    }
+    .lang-switch button {
+        margin-left: 4px;
+        padding: 4px 8px;
+    }
+    .hero-photo {
+        width: 220px;
+        height: 220px;
     }
 }
 
@@ -361,5 +366,25 @@ body.scrolled #backToTop {
     section {
         padding: 20px;
         margin: 15px;
+    }
+}
+
+/* Respeta la preferencia de movimiento reducido del sistema */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .fade {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+    .card,
+    .skill-column {
+        transition: none;
+    }
+    .card:hover,
+    .skill-column:hover {
+        transform: none;
     }
 }

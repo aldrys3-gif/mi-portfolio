@@ -3,7 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leonardo Garcia R. – SysAdmin & Datacenter Technician | Azure & Microsoft 365 | VMware | Active Directory | Infrastructure & Cloud</title>
+    <title>Leonardo Garcia R. – Systems Administrator | Azure · VMware · DevOps</title>
+    <meta name="description" content="Senior Systems Administrator with 17 years in IT. Azure, Microsoft 365, VMware, Active Directory and infrastructure automation, expanding into DevOps. Based in Dublin.">
+    <link rel="canonical" href="https://leonardogarciar.com/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0b1120">
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://leonardogarciar.com/">
+    <meta property="og:title" content="Leonardo Garcia R. – Systems Administrator">
+    <meta property="og:description" content="Azure, Microsoft 365, VMware, Active Directory and infrastructure automation, expanding into DevOps. Based in Dublin.">
+    <meta property="og:image" content="https://leonardogarciar.com/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_IE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Leonardo Garcia R.",
+        "jobTitle": "Systems Administrator",
+        "url": "https://leonardogarciar.com/",
+        "image": "https://leonardogarciar.com/img/hero-photo.jpg",
+        "email": "mailto:aleonardogarciar@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE" },
+        "sameAs": ["https://www.linkedin.com/in/leonardogarciarea%C3%B1o/", "https://github.com/aldrys3-gif"],
+        "knowsAbout": ["Microsoft Azure", "Microsoft 365", "VMware vSphere", "Active Directory", "PowerShell", "Docker", "Kubernetes", "Proxmox"]
+    }
+    </script>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -58,8 +90,8 @@
             </ul>
 
             <div class="lang-switch">
-                <button type="button" data-lang="es">🇪🇸 ES</button>
-                <button type="button" data-lang="en">🇺🇸 EN</button>
+                <button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Ver en español">🇪🇸 ES</button>
+                <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="View in English">🇺🇸 EN</button>
             </div>
         </div>
     </nav>
@@ -75,7 +107,10 @@
                 </h2>
                 <p>Azure · Microsoft 365 · VMware · Active Directory · Infrastructure &amp; Cloud</p>
             </div>
-            <img src="img/hero-photo.png" alt="Leonardo Garcia R." class="hero-photo">
+            <picture>
+                <source srcset="img/hero-photo.webp" type="image/webp">
+                <img src="img/hero-photo.jpg" alt="Leonardo Garcia R." class="hero-photo" width="520" height="520" fetchpriority="high">
+            </picture>
         </div>
     </header>
 
@@ -101,6 +136,7 @@
     Terraform</strong> — porque la mejor infraestructura es la que evoluciona antes 
     de que el negocio lo necesite.
 </p>
+            <p>
                 📍 Dublín y alrededores &nbsp;|&nbsp; 🏢 CMR GROUP &nbsp;|&nbsp; 🌐 Español nativo · Inglés intermedio
             </p>
         </div>
@@ -130,7 +166,7 @@
                 <span class="lang-es">⬇ Descargar CV</span>
                 <span class="lang-en">⬇ Download CV</span>
             </a>
-            <a href="files/Portfolio_Presentacion_Aldrys%202.pdf" download="Portfolio_Presentacion_Aldrys.pdf" style="margin-left: 12px;">
+            <a href="files/Leonardo_Garcia_Portfolio.pdf" download="Leonardo_Garcia_Portfolio.pdf">
                 <span class="lang-es">⬇ Descargar Portfolio</span>
                 <span class="lang-en">⬇ Download Portfolio</span>
             </a>
@@ -528,14 +564,14 @@
         <div class="lang-es-block">
             <p>📧 Email: <a href="mailto:aleonardogarciar@gmail.com">aleonardogarciar@gmail.com</a></p>
             <p>📞 Teléfono: <a href="tel:+34651976391">+353 830 485 497 / +34 651 976 391</a></p>
-            <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank">linkedin.com/in/leonardogarciareaño</a></p>
+            <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank" rel="noopener noreferrer">linkedin.com/in/leonardogarciareaño</a></p>
             <p>📍 Ubicación: Dublín y alrededores</p>
         </div>
 
         <div class="lang-en-block">
             <p>📧 Email: <a href="mailto:aleonardogarciar@gmail.com">aleonardogarciar@gmail.com</a></p>
             <p>📞 Phone: <a href="tel:+34651976391">+353 830 485 497 / +34 651 976 391</a></p>
-            <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank">linkedin.com/in/leonardogarciareaño</a></p>
+            <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank" rel="noopener noreferrer">linkedin.com/in/leonardogarciareaño</a></p>
             <p>📍 Location: Dublin and surroundings</p>
         </div>
     </section>
@@ -546,18 +582,32 @@
     </footer>
 
     <!-- BACK TO TOP -->
-    <a href="#" id="backToTop">↑</a>
+    <a href="#" id="backToTop" aria-label="Back to top">↑</a>
 
     <!-- JS LANG + SCROLL -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const langButtons = document.querySelectorAll('.lang-switch button');
+
+            function setLang(lang) {
+                document.body.setAttribute('data-lang', lang);
+                document.documentElement.lang = lang;
+                langButtons.forEach(b => {
+                    const active = b.dataset.lang === lang;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', active);
+                });
+            }
+
+            // Default: English. Remember the visitor's choice if they switch.
+            let savedLang = null;
+            try { savedLang = localStorage.getItem('lang'); } catch (e) {}
+            setLang(savedLang === 'es' ? 'es' : 'en');
+
             langButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const lang = btn.dataset.lang;
-                    document.body.setAttribute('data-lang', lang);
-                    document.documentElement.lang = lang;
-                    langButtons.forEach(b => b.classList.toggle('active', b === btn));
+                    setLang(btn.dataset.lang);
+                    try { localStorage.setItem('lang', btn.dataset.lang); } catch (e) {}
                 });
             });
 
@@ -568,9 +618,6 @@
                     document.body.classList.remove('scrolled');
                 }
             });
-
-            const defaultBtn = document.querySelector('.lang-switch button[data-lang="en"]');
-            if (defaultBtn) defaultBtn.classList.add('active');
         });
     </script>
 
