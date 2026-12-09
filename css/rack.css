@@ -618,7 +618,7 @@ html.rack .p-tput .tp-chart {
     height: auto;
     margin: 0;
 }
-html.rack .p-tput .tp-chart canvas { width: 100% !important; height: 30px !important; }
+html.rack .p-tput .tp-chart canvas { width: 100% !important; height: 40px !important; }
 html.rack .p-tput .tp-chart .axis, html.rack .p-tput .tp-chart .t0, html.rack .p-tput .tp-chart .t1 { display: none; }
 html.rack .p-sys .sys-list {
     position: absolute;

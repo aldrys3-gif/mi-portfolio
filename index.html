@@ -36,8 +36,8 @@
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.css?v=20261209i">
-    <link rel="stylesheet" href="css/rack.css?v=20261209i">
+    <link rel="stylesheet" href="css/style.css?v=20261209j">
+    <link rel="stylesheet" href="css/rack.css?v=20261209j">
     <script>
         try { if (localStorage.getItem('view') === 'rack') document.documentElement.classList.add('rack'); } catch (e) {}
     </script>
@@ -686,8 +686,8 @@
                 const up = [], down = [];
                 let u = 30, d = 90;
                 const walk = () => {
-                    u = Math.max(22, Math.min(42, u + (Math.random() - 0.5) * 6));
-                    d = Math.max(82, Math.min(97, d + (Math.random() - 0.5) * 5));
+                    u = Math.max(22, Math.min(42, u + (Math.random() - 0.5) * 9));
+                    d = Math.max(78, Math.min(98, d + (Math.random() - 0.5) * 8));
                 };
                 for (let i = 0; i < N; i++) { walk(); up.push(u); down.push(d); }
                 const upEl = document.getElementById('tp-up'), downEl = document.getElementById('tp-down');
@@ -700,14 +700,14 @@
                 function line(data, color) {
                     ctx.beginPath();
                     data.forEach((v, i) => {
-                        const x = (i / (N - 1)) * (W - 6) + 1, y = H - 4 - (v / 100) * (H - 8);
+                        const x = (i / (N - 1)) * (W - 6) + 1, y = H - 4 - ((v - 15) / 88) * (H - 8);
                         i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
                     });
-                    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+                    ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
                     ctx.shadowColor = color; ctx.shadowBlur = 4;
                     ctx.stroke();
                     const last = data[N - 1];
-                    ctx.beginPath(); ctx.arc(W - 5, H - 4 - (last / 100) * (H - 8), 2.6, 0, 7);
+                    ctx.beginPath(); ctx.arc(W - 5, H - 4 - ((last - 15) / 88) * (H - 8), 2.6, 0, 7);
                     ctx.fillStyle = '#fff'; ctx.shadowBlur = 6; ctx.fill();
                 }
                 function draw() {
