@@ -2,6 +2,11 @@
 
 All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 
+## 2026-12-18 — Experience
+
+### Removed
+- Freelance IT Consultant entry from Professional Experience (ES and EN).
+
 ## 2026-12-09 — RACK view
 
 ### Added
