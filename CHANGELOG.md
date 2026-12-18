@@ -7,6 +7,9 @@ All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 ### Removed
 - Freelance IT Consultant entry from Professional Experience (ES and EN).
 
+### Changed
+- CV PDF replaced with the original Word CV: CMR Group dates set to May 2023 – March 2026; phone number and "Immediate availability" removed.
+
 ## 2026-12-09 — RACK view
 
 ### Added
