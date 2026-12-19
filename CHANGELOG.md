@@ -8,6 +8,9 @@ All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 - Desk365 under Ticketing & ITSM (ES/EN).
 - CMR GROUP experience: Desk365 implementation as the IT service desk platform.
 
+### Changed
+- Backup & Storage: HP StorageEasy and Synology NAS listed separately.
+
 ## 2026-12-19 — LinkedIn URL
 
 ### Changed
