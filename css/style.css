@@ -173,10 +173,17 @@ header {
     color: #ffffff;
 }
 
+.hero-text {
+    flex: 1 1 420px;
+    max-width: 640px;
+}
+
 .hero-text h2 {
     margin-top: 8px;
     font-weight: 300;
     color: #9fa6b2;
+    font-size: 1.25rem;
+    line-height: 1.5;
 }
 
 .hero-text p {

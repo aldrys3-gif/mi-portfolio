@@ -2,6 +2,12 @@
 
 All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 
+## 2026-12-19 — Hero headline
+
+### Changed
+- Hero subtitle now matches the LinkedIn headline; the separate technology line was merged into it.
+- Hero text column constrained so the photo stays beside the text on desktop; CSS version bumped.
+
 ## 2026-12-19 — Skills
 
 ### Added
