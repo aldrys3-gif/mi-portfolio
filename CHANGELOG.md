@@ -10,6 +10,7 @@ All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 
 ### Changed
 - Backup & Storage: HP StorageEasy and Synology NAS listed separately.
+- "HP" renamed to "Hewlett Packard Enterprise" (skills and CMR experience).
 
 ## 2026-12-19 — LinkedIn URL
 
