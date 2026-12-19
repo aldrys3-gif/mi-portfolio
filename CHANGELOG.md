@@ -2,6 +2,11 @@
 
 All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 
+## 2026-12-19 — LinkedIn URL
+
+### Changed
+- LinkedIn links (hero, contact, JSON-LD) moved to `linkedin.com/in/leonardogarciareano`.
+
 ## 2026-12-19 — Automation portfolio
 
 ### Added
