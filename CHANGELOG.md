@@ -13,6 +13,9 @@ All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 - "HP" renamed to "Hewlett Packard Enterprise" (skills and CMR experience).
 - Irish flag next to the location in About and Contact.
 
+### Removed
+- CMR GROUP: vendor coordination bullet (Microsoft, Telefónica).
+
 ## 2026-12-19 — LinkedIn URL
 
 ### Changed
