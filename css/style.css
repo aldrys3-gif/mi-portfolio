@@ -50,6 +50,14 @@ section a:hover {
     padding: 8px 0;
 }
 
+.card code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.9em;
+    background: rgba(74, 168, 255, 0.12);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
 /* NAVBAR */
 .navbar {
     position: sticky;

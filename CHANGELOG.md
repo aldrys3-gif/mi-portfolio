@@ -2,6 +2,18 @@
 
 All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 
+## 2026-12-19 — Automation portfolio
+
+### Added
+- **Infra Automation Toolkit** as the first Key Project (ES/EN), linking to the public GitHub repository: Password Expiry Notifier (Microsoft Graph, FGPP, RBAC for Applications, gMSA), 34 Pester tests, CI on Windows and Linux.
+- **GitHub** button in the hero and GitHub link in Contact.
+- CMR GROUP experience: password-expiry notification service, RDS/VDI platform with Dell Wyse thin clients, ESXi 7.0 U3 patching across Barcelona and Madrid, Cisco core with LACP/PAgP and Python (Netmiko) automation, SQL Server inventory and file-server migration sizing.
+- Skills: Microsoft Graph API, RDS / VDI, Cisco IOS, Pester, Python (Netmiko), GitHub Actions.
+- JSON-LD: repository in `sameAs`, new `knowsAbout` entries.
+
+### Changed
+- Styles for inline `code`; CSS cache-busting version bumped.
+
 ## 2026-12-18 — Experience
 
 ### Removed

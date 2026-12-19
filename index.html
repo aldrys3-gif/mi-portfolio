@@ -31,13 +31,13 @@
         "image": "https://leonardogarciar.com/img/hero-photo.jpg",
         "email": "mailto:aleonardogarciar@gmail.com",
         "address": { "@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE" },
-        "sameAs": ["https://www.linkedin.com/in/leonardogarciarea%C3%B1o/", "https://github.com/aldrys3-gif"],
-        "knowsAbout": ["Microsoft Azure", "Microsoft 365", "VMware vSphere", "Active Directory", "PowerShell", "Docker", "Kubernetes", "Proxmox"]
+        "sameAs": ["https://www.linkedin.com/in/leonardogarciarea%C3%B1o/", "https://github.com/aldrys3-gif", "https://github.com/aldrys3-gif/infra-automation-toolkit"],
+        "knowsAbout": ["Microsoft Azure", "Microsoft 365", "Microsoft Graph", "VMware vSphere", "Active Directory", "Remote Desktop Services", "Cisco IOS", "PowerShell", "Python", "Pester", "GitHub Actions", "Docker", "Kubernetes", "Proxmox"]
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.css?v=20261209l">
-    <link rel="stylesheet" href="css/rack.css?v=20261209l">
+    <link rel="stylesheet" href="css/style.css?v=20261219a">
+    <link rel="stylesheet" href="css/rack.css?v=20261219a">
     <script>
         try { if (localStorage.getItem('view') === 'rack') document.documentElement.classList.add('rack'); } catch (e) {}
     </script>
@@ -126,6 +126,7 @@
                         <span class="lang-en">⬇ Download CV</span>
                     </a>
                     <a class="secondary" href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="secondary" href="https://github.com/aldrys3-gif/infra-automation-toolkit" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a class="secondary" href="files/Leonardo_Garcia_Portfolio.pdf" download="Leonardo_Garcia_Portfolio.pdf">
                         <span class="lang-es">Portfolio (PDF)</span>
                         <span class="lang-en">Portfolio (PDF)</span>
@@ -215,6 +216,11 @@
                     <li>Administración de más de <strong>150 servidores físicos y virtuales</strong> sobre VMware vSphere y Hyper-V (Windows Server 2008–2022 y Linux).</li>
                     <li>Implementación y mantenimiento de <strong>monitorización con Prometheus y Grafana</strong> para métricas de red, servidores y servicios críticos.</li>
                     <li>Automatización de procesos con <strong>PowerShell y n8n</strong>: onboarding/offboarding, alertas, reportes y tareas recurrentes de infraestructura.</li>
+                    <li>Servicio de <strong>aviso de caducidad de contraseñas</strong> en PowerShell (AD + Exchange Online, tarea programada con log), evolucionado en 7 versiones para segmentar por OU y grupo.</li>
+                    <li>Operación de la plataforma <strong>RDS/VDI</strong> (6+ session hosts, RD Gateway, Connection Broker y licencias) para usuarios en <strong>thin clients Dell Wyse</strong>.</li>
+                    <li>Parcheo de hosts <strong>VMware ESXi 7.0 U3</strong> en las sedes de Barcelona y Madrid.</li>
+                    <li>Red <strong>Cisco</strong>: core con EtherChannels LACP/PAgP hacia ~15 switches de acceso, VLANs y automatización de puertos con <strong>Python (Netmiko)</strong>.</li>
+                    <li>Inventario de ~75 servidores para localizar instancias SQL Server y dimensionado de la migración del file server con PowerShell.</li>
                     <li>Gestión de <strong>copias de seguridad (Veeam), certificados SSL, VPNs (Fortinet, Cisco)</strong> y firewalls (Check Point, Fortinet).</li>
                     <li>Administración de <strong>SharePoint Online, Exchange y Microsoft Teams</strong> para más de 300 usuarios (licencias, MFA, DLP).</li>
                     <li>Plan de recuperación ante ataques de <strong>Ransomware</strong> (2023).</li>
@@ -262,6 +268,11 @@
                     <li>Management of <strong>150+ physical and virtual servers</strong> on VMware vSphere and Hyper-V (Windows Server 2008–2022 and Linux).</li>
                     <li>Implementation and maintenance of <strong>Prometheus and Grafana monitoring</strong> for network, server and critical service metrics.</li>
                     <li>Process automation using <strong>PowerShell and n8n</strong>: onboarding/offboarding, alerts, reporting and recurring infrastructure tasks.</li>
+                    <li>Built a PowerShell <strong>password-expiry notification service</strong> (AD + Exchange Online, scheduled and logged), iterated through 7 versions to target by OU and group.</li>
+                    <li>Operated the <strong>RDS/VDI platform</strong> (6+ session hosts, RD Gateway, Connection Broker, licensing) serving <strong>Dell Wyse thin clients</strong>.</li>
+                    <li>Patched <strong>VMware ESXi 7.0 U3</strong> hosts across the Barcelona and Madrid sites.</li>
+                    <li><strong>Cisco</strong> networking: core stack with LACP/PAgP EtherChannels to ~15 access switches, VLANs and port automation with <strong>Python (Netmiko)</strong>.</li>
+                    <li>Inventoried ~75 servers to map SQL Server instances and sized the file-server migration with PowerShell.</li>
                     <li><strong>Backup (Veeam), SSL certificates, VPN (Fortinet, Cisco)</strong> and firewall (Check Point, Fortinet) administration.</li>
                     <li>Administration of <strong>SharePoint Online, Exchange and Microsoft Teams</strong> for 300+ users (licensing, MFA, DLP).</li>
                     <li>Recovery Plan after <strong>Ransomware attack</strong> (2023).</li>
@@ -355,6 +366,16 @@
 
         <div class="lang-es-block">
             <div class="card">
+                <h4>🧰 Infra Automation Toolkit (2026)</h4>
+                <p>Repositorio público con la automatización que usaba en el día a día, reescrita para publicarse: parametrizada, segura por defecto (<code>-WhatIf</code>, <em>dry-run</em>) y sin credenciales ni datos de empresa en el código.</p>
+                <ul>
+                    <li><strong>Password Expiry Notifier</strong>: módulo PowerShell que avisa a los usuarios de AD antes de que caduque su contraseña. Respeta las <strong>Fine-Grained Password Policies</strong>, envía por <strong>Microsoft Graph</strong> con certificado, limitado a un único buzón con <strong>RBAC for Applications</strong>, y se ejecuta con una <strong>gMSA</strong>.</li>
+                    <li><strong>34 tests en Pester</strong> (98% de cobertura) con AD y Graph simulados; <strong>CI en GitHub Actions</strong> sobre Windows y Linux con PSScriptAnalyzer y Ruff.</li>
+                    <li>Scripts para Active Directory, Windows Server en remoto y en paralelo, Exchange Online, puertos Cisco con Python, parcheo de ESXi, Sysprep y thin clients.</li>
+                </ul>
+                <p><a href="https://github.com/aldrys3-gif/infra-automation-toolkit" target="_blank" rel="noopener noreferrer">github.com/aldrys3-gif/infra-automation-toolkit →</a></p>
+            </div>
+            <div class="card">
                 <h4>🖥️ Homelab DevOps (2026 – actualidad)</h4>
                 <p>Laboratorio propio sobre <strong>Proxmox</strong>, segmentado con <strong>OPNsense y VLANs</strong>, sin servicios expuestos a internet: acceso remoto <strong>zero-trust con Twingate</strong>.</p>
                 <ul>
@@ -372,6 +393,16 @@
         </div>
 
         <div class="lang-en-block">
+            <div class="card">
+                <h4>🧰 Infra Automation Toolkit (2026)</h4>
+                <p>Public repository with the automation I used day to day, rewritten for publication: parameterised, safe by default (<code>-WhatIf</code>, dry-run) and with no credentials or company data in the code.</p>
+                <ul>
+                    <li><strong>Password Expiry Notifier</strong>: PowerShell module that warns AD users before their password expires. <strong>Fine-Grained Password Policy</strong> aware, sends through <strong>Microsoft Graph</strong> with certificate auth, scoped to a single mailbox with <strong>RBAC for Applications</strong>, runs as a <strong>gMSA</strong>.</li>
+                    <li><strong>34 Pester tests</strong> (98% coverage) with mocked AD and Graph; <strong>GitHub Actions CI</strong> on Windows and Linux with PSScriptAnalyzer and Ruff.</li>
+                    <li>Scripts for Active Directory, parallel remote Windows Server operations, Exchange Online, Cisco port automation in Python, ESXi patching, Sysprep and thin clients.</li>
+                </ul>
+                <p><a href="https://github.com/aldrys3-gif/infra-automation-toolkit" target="_blank" rel="noopener noreferrer">github.com/aldrys3-gif/infra-automation-toolkit →</a></p>
+            </div>
             <div class="card">
                 <h4>🖥️ DevOps Homelab (2026 – present)</h4>
                 <p>Self-built lab on <strong>Proxmox</strong>, segmented with <strong>OPNsense and VLANs</strong>, with nothing exposed to the internet: remote access through <strong>Twingate zero-trust</strong>.</p>
@@ -402,6 +433,7 @@
                     <li>Microsoft Defender</li>
                     <li>Microsoft 365, Exchange</li>
                     <li>SharePoint, Teams</li>
+                    <li>Microsoft Graph API</li>
                     <li>AWS, Google Cloud</li>
                 </ul>
             </div>
@@ -412,6 +444,8 @@
                     <li>Proxmox, Hyper-V</li>
                     <li>Windows Server 2008–2025</li>
                     <li>Linux (Ubuntu, Debian, RHEL, CentOS)</li>
+                    <li>RDS / VDI, Dell Wyse</li>
+                    <li>Cisco IOS (VLAN, LACP)</li>
                     <li>DNS, DHCP, IIS, FTP/SFTP</li>
                 </ul>
             </div>
@@ -436,11 +470,13 @@
             <div class="skill-column">
                 <h4>⚙️ Automatización & DevOps</h4>
                 <ul>
-                    <li>PowerShell</li>
+                    <li>PowerShell, Pester</li>
+                    <li>Python (Netmiko)</li>
                     <li>n8n</li>
                     <li>Docker, Kubernetes (K3s)</li>
                     <li>Ansible, Terraform / OpenTofu</li>
-                    <li>ArgoCD, Git / Gitea</li>
+                    <li>GitHub Actions, ArgoCD</li>
+                    <li>Git / Gitea</li>
                 </ul>
             </div>
             <div class="skill-column">
@@ -478,6 +514,7 @@
                     <li>Microsoft Defender</li>
                     <li>Microsoft 365, Exchange</li>
                     <li>SharePoint, Teams</li>
+                    <li>Microsoft Graph API</li>
                     <li>AWS, Google Cloud</li>
                 </ul>
             </div>
@@ -488,6 +525,8 @@
                     <li>Proxmox, Hyper-V</li>
                     <li>Windows Server 2008–2025</li>
                     <li>Linux (Ubuntu, Debian, RHEL, CentOS)</li>
+                    <li>RDS / VDI, Dell Wyse</li>
+                    <li>Cisco IOS (VLAN, LACP)</li>
                     <li>DNS, DHCP, IIS, FTP/SFTP</li>
                 </ul>
             </div>
@@ -512,11 +551,13 @@
             <div class="skill-column">
                 <h4>⚙️ Automation & DevOps</h4>
                 <ul>
-                    <li>PowerShell</li>
+                    <li>PowerShell, Pester</li>
+                    <li>Python (Netmiko)</li>
                     <li>n8n</li>
                     <li>Docker, Kubernetes (K3s)</li>
                     <li>Ansible, Terraform / OpenTofu</li>
-                    <li>ArgoCD, Git / Gitea</li>
+                    <li>GitHub Actions, ArgoCD</li>
+                    <li>Git / Gitea</li>
                 </ul>
             </div>
             <div class="skill-column">
@@ -597,12 +638,14 @@
         <div class="lang-es-block">
             <p>📧 Email: <a href="mailto:aleonardogarciar@gmail.com">aleonardogarciar@gmail.com</a></p>
             <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank" rel="noopener noreferrer">linkedin.com/in/leonardogarciareaño</a></p>
+            <p>💻 GitHub: <a href="https://github.com/aldrys3-gif" target="_blank" rel="noopener noreferrer">github.com/aldrys3-gif</a></p>
             <p>📍 Ubicación: Dublín, Irlanda</p>
         </div>
 
         <div class="lang-en-block">
             <p>📧 Email: <a href="mailto:aleonardogarciar@gmail.com">aleonardogarciar@gmail.com</a></p>
             <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/leonardogarciarea%C3%B1o/" target="_blank" rel="noopener noreferrer">linkedin.com/in/leonardogarciareaño</a></p>
+            <p>💻 GitHub: <a href="https://github.com/aldrys3-gif" target="_blank" rel="noopener noreferrer">github.com/aldrys3-gif</a></p>
             <p>📍 Location: Dublin, Ireland</p>
         </div>
         </div>
