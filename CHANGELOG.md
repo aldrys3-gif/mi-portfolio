@@ -2,6 +2,11 @@
 
 All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 
+## 2026-12-19 — Skills
+
+### Added
+- Desk365 under Ticketing & ITSM (ES/EN).
+
 ## 2026-12-19 — LinkedIn URL
 
 ### Changed
