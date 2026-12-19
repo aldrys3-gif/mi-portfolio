@@ -6,6 +6,7 @@ All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 
 ### Added
 - Desk365 under Ticketing & ITSM (ES/EN).
+- CMR GROUP experience: Desk365 implementation as the IT service desk platform.
 
 ## 2026-12-19 — LinkedIn URL
 
