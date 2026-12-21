@@ -5,7 +5,7 @@ All notable changes to [leonardogarciar.com](https://leonardogarciar.com).
 ## 2026-12-21 — About
 
 ### Removed
-- n8n from the About section (ES/EN).
+- n8n from About, CMR GROUP experience and Achievements (ES/EN); kept under Skills (used for testing).
 
 ## 2026-12-19 — Hero headline
 
